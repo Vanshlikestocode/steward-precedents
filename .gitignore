@@ -1,0 +1,13 @@
+/.venv
+.venv
+__pycache__/
+/data/
+.env*
+!.env.example
+.vercel
+.DS_Store
+node_modules/
+.next/
+data_*.log
+.pytest_cache/
+.ruff_cache/

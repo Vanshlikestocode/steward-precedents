@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+ * Run-off. The colours at the edge of a track where incidents happen: sun-bleached run-off concrete, asphalt,
+ * the paper of the stewards' documents, and kerb red as the one accent ("the incident in question").
+ * Penalty severity is drawn in the flag language (outline / black-and-white diagonal / solid), not in colour.
+ * Pairs checked with intelligent-design-system/scripts/contrast.py (see DESIGN.md).
+ */
+@theme {
+  --color-concrete: #dad7d0; /* page */
+  --color-paper: #f7f5f0; /* case slips, panels */
+  --color-raised: #ffffff;
+  --color-line: #aba69c; /* decorative rules only */
+  --color-edge: #55585d; /* control borders, 3:1+ */
+  --color-asphalt: #1c1d1f; /* text, track, solid glyphs: 11.7:1 on concrete */
+  --color-muted: #55585d; /* 5.0:1 on concrete */
+  --color-faint: #66696e; /* 5.1:1 on paper */
+  --color-kerb: #a8221b; /* accent: 5.0:1 on concrete, 6.6:1 on paper */
+  --color-kerb-tint: #f2d9d5;
+  --color-go: #2f6b3a;
+  --color-amber: #8a5a00;
+  --color-gravel: #cbc6bb; /* map ground inside the circuit */
+
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: var(--font-barlow-cond), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --radius-slip: 4px;
+  --radius-panel: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-concrete);
+  color: var(--color-asphalt);
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-concrete);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-kerb);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-asphalt);
+    color: var(--color-paper);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .cond {
+    font-family: var(--font-cond);
+  }
+  .quote {
+    font-family: var(--font-serif);
+  }
+  /* black-and-white diagonal: the warning flag, used for warnings and reprimands */
+  .flag-bw {
+    background: linear-gradient(135deg, var(--color-asphalt) 0 50%, var(--color-paper) 50% 100%);
+  }
+  .kerb-rule {
+    background: repeating-linear-gradient(90deg, var(--color-kerb) 0 10px, var(--color-paper) 10px 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

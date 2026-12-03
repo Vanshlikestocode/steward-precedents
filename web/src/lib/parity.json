@@ -1,0 +1,152 @@
+[
+ {
+  "session": "qualifying",
+  "text": "The gearbox has been changed. Breach of Article 23.5 a) of the FIA Formula One Sporting Regulations.",
+  "offence": "power_unit",
+  "model": [
+   0.04198,
+   0.03007,
+   0.01223,
+   0.03666,
+   0.01104,
+   0.03543,
+   0.82129,
+   0.00181,
+   0.00949
+  ],
+  "neighbours": [
+   "2019-russian-grand-prix-35",
+   "2020-turkish-grand-prix-50",
+   "2023-belgian-grand-prix-20",
+   "2019-singapore-grand-prix-36",
+   "2021-mexican-grand-prix-16"
+  ],
+  "sims": [
+   1.0,
+   0.7369,
+   0.645,
+   0.5348,
+   0.4869
+  ]
+ },
+ {
+  "session": "other",
+  "text": "Car 23 left the pit lane during the reconnaissance laps without functioning rear lights Breach of Article B1.5.5 of the FIA F1 Regulations.",
+  "offence": "other_driving",
+  "model": [
+   0.12233,
+   0.07814,
+   0.51317,
+   0.16801,
+   0.05097,
+   0.02711,
+   0.01621,
+   0.00663,
+   0.01743
+  ],
+  "neighbours": [
+   "2026-belgian-grand-prix-64",
+   "2026-australian-grand-prix-59",
+   "2026-dutch-grand-prix-42",
+   "2026-dutch-grand-prix-70",
+   "2026-canadian-grand-prix-22"
+  ],
+  "sims": [
+   1.0,
+   0.3984,
+   0.3895,
+   0.3784,
+   0.366
+  ]
+ },
+ {
+  "session": "practice",
+  "text": "The following Power Unit elements have been used: 5th Engine (ICE) 5th Turbocharger (TC) 5th Exhaust Set (EXH) 5th MGU-K Breaches of Articles B8.2.2 a) and b) and c) and f) (read with B8.2.3) of the FIA F1 Regulations.",
+  "offence": "power_unit",
+  "model": [
+   0.01644,
+   0.00813,
+   0.00882,
+   0.00973,
+   0.00709,
+   0.00483,
+   0.94053,
+   0.00093,
+   0.00349
+  ],
+  "neighbours": [
+   "2026-las-vegas-grand-prix-20",
+   "2026-bahrain-grand-prix-19",
+   "2026-belgian-grand-prix-44",
+   "2026-azerbaijan-grand-prix-20",
+   "2026-bahrain-grand-prix-18"
+  ],
+  "sims": [
+   1.0,
+   0.9117,
+   0.8867,
+   0.7713,
+   0.7109
+  ]
+ },
+ {
+  "session": "race",
+  "text": "Car 1 caused a collision with Car 16 at Turn 1 on lap 1 ",
+  "offence": "collision",
+  "model": [
+   0.15969,
+   0.04144,
+   0.05382,
+   0.02822,
+   0.14794,
+   0.46508,
+   0.08444,
+   0.00441,
+   0.01496
+  ],
+  "neighbours": [
+   "2026-british-grand-prix-71",
+   "2026-bahrain-grand-prix-52",
+   "2026-british-grand-prix-42",
+   "2026-chinese-grand-prix-48",
+   "2026-belgian-grand-prix-57"
+  ],
+  "sims": [
+   0.5601,
+   0.5392,
+   0.4751,
+   0.4009,
+   0.3884
+  ]
+ },
+ {
+  "session": "qualifying",
+  "text": "Unnecessarily impeding Car 44 at Turn 9 ",
+  "offence": "impeding",
+  "model": [
+   0.28049,
+   0.25991,
+   0.10326,
+   0.03503,
+   0.05595,
+   0.02089,
+   0.22495,
+   0.00478,
+   0.01473
+  ],
+  "neighbours": [
+   "2026-hungarian-grand-prix-36",
+   "2026-bahrain-grand-prix-26",
+   "2026-british-grand-prix-60",
+   "2024-british-grand-prix-19",
+   "2026-canadian-grand-prix-81"
+  ],
+  "sims": [
+   0.4206,
+   0.3974,
+   0.363,
+   0.3567,
+   0.3221
+  ]
+ }
+]
