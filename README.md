@@ -1,0 +1,64 @@
+# Precedent
+
+**What did the stewards do last time?** Every Formula One stewards' decision since 2019, searchable by incident.
+
+Describe an incident (or pick one from this weekend) and Precedent finds the most similar past stewards' decisions,
+shows what each one got with a link to the FIA document, and predicts the penalty with a probability built from
+those cases. The circuit map pins every decision at the turn where it happened.
+
+Live: _not deployed yet_. Scorecard: `/scorecard`. Live exam: `/exam`.
+
+## Why this exists
+
+Every race weekend fans and writers argue that a penalty was inconsistent with an earlier one, and sim-racing league
+stewards have to judge incidents with no precedent book at all. The FIA keeps its own precedent archive internal;
+the public only has the decision PDFs, one by one. Precedent reads all of them and puts them side by side.
+
+## How accurate it is
+
+_Filled in from `reports/backtest.json` once the full corpus is parsed._
+
+## How it works
+
+`engine/stewards/` (Python):
+
+| Module | What it does |
+|---|---|
+| `fetch.py` | Polite, cached crawl of the FIA's public F1 document pages (one request every 3 s or slower, backs off on 429) |
+| `parse.py` | Decision PDF -> structured incident: driver, session, Fact, Infringement, Decision, Reason, cited articles, turn, penalty class, offence class by rules |
+| `llm.py` | Offline labelling with a local Ollama model (llama3.2) for incidents the rules leave in a generic bucket; merges into `data/corpus.jsonl` |
+| `model.py` | TF-IDF retrieval + precedent vote + logistic model; held-out backtest against the "most common penalty for the offence" baseline |
+| `export.py` | Everything the browser needs to run the same engine (`web/public/data/model.json`) and parity fixtures |
+| `circuits.py` | Circuit outlines (bacinger/f1-circuits, MIT) with turn positions estimated from the outline's sharpest bends |
+| `live.py` | The live exam: predicts each summons before its decision is published, then scores it |
+
+`web/` (Next.js 16, Tailwind 4): the lookup, the live exam ledger and the scorecard. `web/src/lib/engine.ts` is a
+browser port of the engine, checked against Python by `parity.test.ts`. No paid API is in the request path: every
+prediction runs in the visitor's browser.
+
+## Run it
+
+```bash
+python -m venv .venv && .venv/bin/pip install requests pypdf numpy scikit-learn pytest ruff playwright
+PYTHONPATH=engine .venv/bin/python -m stewards.fetch index      # event pages -> data/index.json
+PYTHONPATH=engine .venv/bin/python -m stewards.fetch pdf        # ~680 MB of decision PDFs, rate-limited
+PYTHONPATH=engine .venv/bin/python -m stewards.parse            # -> data/incidents.jsonl
+ollama serve & PYTHONPATH=engine .venv/bin/python -m stewards.llm label && PYTHONPATH=engine .venv/bin/python -m stewards.llm merge
+PYTHONPATH=engine .venv/bin/python -m stewards.model backtest   # scorecard
+PYTHONPATH=engine .venv/bin/python -m stewards.model export     # browser model
+PYTHONPATH=engine .venv/bin/python -m stewards.circuits
+cd web && npm install && npm run dev
+```
+
+Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/parity.test.ts`,
+`npm run build`, and `python tests/e2e/journey.py --web http://localhost:3701` against `next start -p 3701`.
+
+## Data and limits
+
+Source: the FIA's public stewards' decision documents (each case links to its PDF). Circuit outlines from
+[bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT); turn positions are estimated from the outline,
+so a pin can sit one corner off. Independent and non-commercial; not affiliated with the FIA, Formula 1 or any team.
+
+## Licence
+
+MIT

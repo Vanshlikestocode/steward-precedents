@@ -136,7 +136,7 @@ def evaluate(rows: list[dict], test_season: int, params: dict, keep: bool = Fals
             preds.append({"id": r["id"], "season": r["season"], "event": r["event"], "offence": r["offence"], "on_track": r["offence"] in ON_TRACK,
                           "fact": r["fact"], "actual": CLASSES[y], "predicted": CLASSES[int(p["model"].argmax())],
                           "p_actual": float(p["model"][y]), "p_top": float(p["model"].max()),
-                          "baseline": CLASSES[int(p["baseline"].argmax())], "url": r["url"]})
+                          "baseline": CLASSES[int(p["baseline"].argmax())], "baseline_p": float(p["baseline"].max()), "url": r["url"]})
     return {m: (out[m], ys) for m in out}, preds
 
 
@@ -206,7 +206,7 @@ def main() -> None:
         card = {"params": params, "seasons": seasons, "tune_season": tune_season, "trained_from": min(r["season"] for r in rows),
                 "classes": CLASSES, "class_names": CLASS_NAMES, "all": bt["all"], "on_track": bt["on_track"],
                 "by_season": bt["by_season"], "per_offence": per_offence(bt["predictions"]), "worst": worst,
-                "confusion": confusion(bt["predictions"])}
+                "confusion": confusion(bt["predictions"]), "calibration": calibration(bt["predictions"])}
         (ROOT / "reports" / "backtest.json").write_text(json.dumps(bt, indent=1, default=float))
         WEB.mkdir(parents=True, exist_ok=True)
         (WEB / "scorecard.json").write_text(json.dumps(card, default=float))
@@ -219,6 +219,19 @@ def main() -> None:
         from .export import export
 
         export(rows, json.loads(params_file.read_text()))
+
+
+def calibration(preds: list[dict]) -> dict:
+    """Top-choice probability against how often the top choice was right, in 10-point bins (on-track cases)."""
+    out = {}
+    for name, pk, ck in (("model", "p_top", "predicted"), ("baseline", "baseline_p", "baseline")):
+        bins = []
+        for lo in np.arange(0, 1, 0.1):
+            ps = [p for p in preds if p["on_track"] and lo <= p[pk] < lo + 0.1]
+            if len(ps) >= 5:
+                bins.append({"p": float(np.mean([p[pk] for p in ps])), "hit": sum(p[ck] == p["actual"] for p in ps) / len(ps), "n": len(ps)})
+        out[name] = bins
+    return out
 
 
 def confusion(preds: list[dict]) -> list[list[int]]:

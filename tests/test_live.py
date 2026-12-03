@@ -65,3 +65,11 @@ def test_summons_is_predicted_then_scored_and_unsummoned_decisions_stay_apart(tm
     s, b = ex["entries"]
     assert s["decision"]["cls"] == "grid" and s["result"] == "hit"
     assert b["kind"] == "blind" and b["decision"]["cls"] == "time_5s" and b["predicted"] == "time_5s"
+
+
+def test_summons_title_fallback():
+    t = live.title_incident("Doc 32 - Summons - Car 51 - Alleged impeding of Car 5")
+    assert (t["cars"], t["offence"], t["session_class"]) == ([51], "impeding", "qualifying")
+    t = live.title_incident("Doc 12 - Summons - Cars 1 and 16 - Turn 1 incident in Q2")
+    assert (t["cars"], t["session_class"], t["turn"]) == ([1, 16], "qualifying", 1)
+    assert live.title_incident("Doc 9 - Summons - Car 4 - Collision with Car 81")["session_class"] == "race"

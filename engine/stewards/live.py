@@ -49,6 +49,20 @@ def summons_incident(text: str, meta: dict) -> dict | None:
             "infringement": infr, "offence": offence_rule(fact, infr), "turn": turn_of(fact)}
 
 
+def title_incident(title: str) -> dict:
+    """Fallback when the summons PDF cannot be fetched: the event page's title, e.g.
+    "Doc 32 - Summons - Car 51 - Alleged impeding of Car 5 in Q2"."""
+    rest = re.sub(r"^Doc \d+ - Summons - ", "", title or "")
+    cars = [int(n) for n in re.findall(r"^Cars? (\d{1,2})(?:\s*(?:,|and|&)\s*(\d{1,2}))?", rest)[0] if n] if re.match(r"^Cars? \d", rest) else []
+    fact = re.sub(r"^Cars? [\d ,&and]+ - ", "", rest)
+    m = re.search(r"\b(FP\d|SQ\d|Q\d|Sprint Qualifying|Sprint|Qualifying|Practice|Race)\b", fact, re.IGNORECASE)
+    tok = m.group(1).lower() if m else ""
+    sc = ("practice" if tok.startswith("fp") else "qualifying" if re.match(r"s?q\d", tok) else session_class(tok) if tok else
+          "qualifying" if offence_rule(fact, "") == "impeding" else "race")  # impeding is a qualifying offence
+    return {"cars": cars, "driver": "", "session": "", "session_class": sc, "fact": fact, "infringement": "",
+            "offence": offence_rule(fact, ""), "turn": turn_of(fact), "from_title": True}
+
+
 def pdf_for(row: dict, season: int):
     p = fetch.DATA / "pdf" / str(season) / row["name"]
     if not p.exists():
@@ -90,11 +104,12 @@ def poll_once(eng: Engine, event: str, season: int) -> bool:
         if d["href"] in known or not (is_summons(d["name"]) or is_decision(d["name"])):
             continue
         p = pdf_for(d, season)
-        if not p:
-            continue
-        text = pdf_text(p)
+        if not p and not is_summons(d["name"]):
+            continue  # a decision is scored once its PDF can be read; the next poll tries again
+        text = pdf_text(p) if p else ""
         if is_summons(d["name"]):
-            inc = summons_incident(text, d)
+            # the prediction must be on record before the decision, so a summons the FIA won't serve yet is read from its title
+            inc = summons_incident(text, d) if p else title_incident(d["title"])
             if not inc:
                 continue
             ex["entries"].append({"key": d["href"], "kind": "summons", "title": d["title"], "fia_published": d["published"],

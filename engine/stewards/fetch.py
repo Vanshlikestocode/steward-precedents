@@ -40,7 +40,7 @@ _session = requests.Session()  # keeps the site's cookies between requests, like
 _session.headers.update(UA)
 
 
-def get(url: str, method: str = "GET") -> requests.Response:
+def get(url: str, method: str = "GET", wait_on_429: bool = True) -> requests.Response:
     """One request at a time, DELAY apart. A 429 means the site wants fewer requests: wait 5 minutes, then keep the
     slower pace for the rest of the run (the delay grows by half each time, up to 20 s)."""
     global _last, DELAY
@@ -61,6 +61,8 @@ def get(url: str, method: str = "GET") -> requests.Response:
             continue
         if r.status_code == 429:
             DELAY = min(DELAY * 1.5, 20.0)
+            if not wait_on_429:
+                return r
             print(f"  429 at {time.strftime('%H:%M:%S')}, pausing 300 s, then one request every {DELAY:.1f} s", file=sys.stderr, flush=True)
             time.sleep(300)
             continue
@@ -69,6 +71,48 @@ def get(url: str, method: str = "GET") -> requests.Response:
             time.sleep(30 * errors)
             continue
         return r
+
+
+ARCHIVE_DELAY = 4.0
+_last_archive = 0.0
+_fia_cool_until = 0.0
+
+
+def archived(url: str) -> bytes | None:
+    """The Internet Archive's saved copy of a public FIA PDF (raw bytes via the id_ flag), or None if it has none."""
+    global _last_archive
+    wait = ARCHIVE_DELAY - (time.time() - _last_archive)
+    if wait > 0:
+        time.sleep(wait)
+    _last_archive = time.time()
+    try:
+        r = _session.get(f"https://web.archive.org/web/2026id_/{url}", timeout=90, allow_redirects=True)
+    except requests.RequestException as e:
+        print(f"  archive error {url}: {e}", file=sys.stderr)
+        return None
+    if r.status_code == 429:
+        print("  archive 429, pausing 60 s", file=sys.stderr, flush=True)
+        time.sleep(60)
+        return None
+    return r.content if r.status_code == 200 and r.content.startswith(b"%PDF") else None
+
+
+def fetch_pdf(row: dict) -> tuple[bytes, str] | None:
+    """FIA first. When the FIA answers 429 it cools down for 5 minutes, and meanwhile the Archive's copy is used
+    (approved by the project owner on 3 Dec 2026). Files the Archive lacks are left for a later FIA attempt."""
+    global _fia_cool_until
+    url = BASE + row["href"]
+    if time.time() >= _fia_cool_until:
+        r = get(url, wait_on_429=False)
+        if r.status_code == 200 and r.content.startswith(b"%PDF"):
+            return r.content, "fia"
+        if r.status_code == 429:
+            _fia_cool_until = time.time() + 300
+            print(f"  FIA 429 at {time.strftime('%H:%M:%S')}: archive copies for 5 min", file=sys.stderr, flush=True)
+        else:
+            return None
+    body = archived(url)
+    return (body, "archive") if body else None
 
 
 def cached_html(path: str, refresh: bool = False) -> str:
@@ -168,25 +212,30 @@ def main() -> None:
         print(f"estimated total {total / 1e6:.0f} MB")
     elif a.phase == "pdf":
         dec = [r for r in load_index() if r["decision"] and (not a.season or r["season"] == a.season)]
-        got = 0
+        got, src, missing = 0, {"fia": 0, "archive": 0}, 0
+        log = (DATA / "pdf_sources.jsonl").open("a")
         for i, r in enumerate(dec):
             f = pdf_path(r)
             if f.exists():
                 continue
             try:
-                resp = get(BASE + r["href"])
+                res = fetch_pdf(r)
             except RuntimeError as e:  # keep going; a rerun picks it up from the cache gap
                 print(f"  {e}", file=sys.stderr)
                 continue
-            if resp.status_code != 200 or not resp.content.startswith(b"%PDF"):
-                print(f"  skip {r['name']}: {resp.status_code}", file=sys.stderr)
+            if not res:
+                missing += 1
                 continue
+            body, origin = res
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_bytes(resp.content)
-            got += len(resp.content)
-            if i % 50 == 0:
-                print(f"  {i}/{len(dec)} {got / 1e6:.0f} MB", flush=True)
-        print(f"done, {got / 1e6:.0f} MB new")
+            f.write_bytes(body)
+            log.write(json.dumps({"name": r["name"], "season": r["season"], "source": origin}) + "\n")
+            log.flush()
+            got += len(body)
+            src[origin] += 1
+            if i % 25 == 0:
+                print(f"  {i}/{len(dec)} {got / 1e6:.0f} MB {src} missing {missing} {time.strftime('%H:%M:%S')}", flush=True)
+        print(f"done, {got / 1e6:.0f} MB new {src}, {missing} not available yet")
     elif a.phase == "event":
         year = a.season or 2026
         path = f"{ROOT}/season/{SEASONS[year]}/event/{urllib.parse.quote(a.event_name)}"

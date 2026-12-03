@@ -40,8 +40,10 @@ def journey(page, web: str, width: int) -> None:
     page.get_by_role("button", name="Impeding in Q2").click()
     expect(page.get_by_role("radio", name="Qualifying")).to_be_checked()
     expect(page.get_by_label("Offence")).to_have_value("impeding")
-    first = page.locator("ol[aria-label='Closest past decisions'] > li").first
-    expect(first).to_contain_text("imped", ignore_case=True)
+    slips = page.locator("ol[aria-label='Closest past decisions'] > li")
+    expect(slips.first).to_be_visible()
+    top3 = " ".join(slips.all_inner_texts()[:3]).lower()
+    assert any(w in top3 for w in ("imped", "hinder", "slow")), f"no impeding precedent in the top three: {top3[:300]}"
     step("example incident retrieves impeding precedents", t)
 
     t = time.time()

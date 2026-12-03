@@ -117,7 +117,7 @@ const OFFENCE_HINTS: [string, RegExp][] = [
   ["pit_lane_speeding", /pit ?lane speed|speeding|km\/h/i],
   ["unsafe_release", /unsafe(ly)? releas/i],
   ["impeding", /imped|blocked .* (flying|fast|quali)|in the way/i],
-  ["forcing_off", /forc\w* .*off|pushed .* off|ran .* off the (road|track)|squeez/i],
+  ["forcing_off", /forc\w*\b.*\boff\b|push\w*\b.*\boff\b|ran\b.*\boff the (road|track)|squeez/i],
   ["collision", /collision|collided|contact|crash|hit |hits |tagged|punted|spun .* round|divebomb|dive-bomb/i],
   ["track_limits_repeated", /track limits/i],
   ["track_limits_advantage", /off (the )?track|left the track|outside the track|cut (the )?(corner|chicane)|advantage/i],

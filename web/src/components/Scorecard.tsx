@@ -1,7 +1,10 @@
 "use client";
 
 import { pct, useJSON, useModel } from "@/lib/data";
+import dynamic from "next/dynamic";
 import { PenaltyGlyph } from "./PenaltyGlyph";
+
+const CalibrationChart = dynamic(() => import("./CalibrationChart").then((m) => m.CalibrationChart), { ssr: false });
 
 type S = { n: number; accuracy: number; top2: number; log_loss: number; brier: number; severity_mae: number };
 type Card = {
@@ -10,6 +13,7 @@ type Card = {
   per_offence: { offence: string; n: number; model: number; baseline: number; outcomes: Record<string, number> }[];
   worst: { id: string; season: number; event: string; fact: string; actual: string; predicted: string; p_actual: number; baseline: string; url: string }[];
   confusion: number[][];
+  calibration: { model: { p: number; hit: number; n: number }[]; baseline: { p: number; hit: number; n: number }[] };
 };
 
 const ROWS: [string, string][] = [
@@ -90,6 +94,9 @@ export function Scorecard() {
         <Table s={card.on_track} caption={`On-track incidents, ${span} (held out)`} />
         <Table s={card.all} caption={`Every decision, ${span} (held out)`} />
       </section>
+
+      <h2 className="mt-10 text-xl font-bold">Can you trust the percentage?</h2>
+      <CalibrationChart model={card.calibration.model} baseline={card.calibration.baseline} />
 
       <h2 className="mt-10 text-xl font-bold">By season</h2>
       <div className="overflow-x-auto">

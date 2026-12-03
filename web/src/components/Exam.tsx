@@ -75,6 +75,7 @@ export function Exam() {
           </p>
           <Ledger model={model} entries={blind} empty="None yet." />
           <p className="mt-6 text-sm text-muted">Ledger updated {utc(exam.updated)}. This page refreshes every minute.</p>
+          <History model={model} event={exam.event} season={exam.season} />
         </>
       )}
     </main>
@@ -133,6 +134,35 @@ function Ledger({ model, title, entries, empty }: { model: Model; title?: string
           ))}
         </ol>
       )}
+    </section>
+  );
+}
+
+// What this circuit's stewards have done before: the prior the exam is up against.
+function History({ model, event, season }: { model: Model; event: string; season: number }) {
+  const past = model.cases.filter((c) => c.event === event && c.season < season);
+  if (!past.length) return null;
+  const byOffence = new Map<string, typeof past>();
+  for (const c of past) byOffence.set(c.offence, [...(byOffence.get(c.offence) ?? []), c]);
+  const rows = [...byOffence.entries()].sort((a, b) => b[1].length - a[1].length);
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-bold">{event.replace(/ Grand Prix$/, "")} before {season}: {past.length} decisions</h2>
+      <p className="max-w-[70ch] text-[15px] text-muted">Every earlier decision at this event, by offence; each mark is one decision, in the flag language.</p>
+      <ul className="mt-3 divide-y divide-line rounded-[var(--radius-panel)] bg-paper px-4">
+        {rows.map(([o, cs]) => (
+          <li key={o} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
+            <span className="w-56 shrink-0 font-medium">{model.offence_names[o] ?? o}</span>
+            <span className="flex flex-wrap gap-1">
+              {cs.sort((a, b) => a.season - b.season).map((c) => (
+                <a key={c.id} href={c.url} target="_blank" rel="noreferrer" title={`${c.season}: ${c.fact} -> ${c.decision}`}>
+                  <PenaltyGlyph cls={c.cls} />
+                </a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
