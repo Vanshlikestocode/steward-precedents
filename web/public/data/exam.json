@@ -2,7 +2,7 @@
  "event": "Abu Dhabi Grand Prix",
  "season": 2026,
  "started": "2026-12-03T14:00:00Z",
- "updated": "2026-12-04T11:10:07Z",
+ "updated": "2026-12-04T20:28:45Z",
  "entries": [
   {
    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
@@ -74,6 +74,148 @@
     "cls": "fine"
    },
    "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_unnecessarily_impeding_of_car_27.pdf",
+   "kind": "blind",
+   "title": "Doc 26 - Infringement - Car 10 - Unnecessarily impeding of Car 27",
+   "fia_published": "04.12.26 16:55",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_unnecessarily_impeding_of_car_27.pdf",
+   "predicted_at": "2026-12-04T20:28:45Z",
+   "cars": [
+    10
+   ],
+   "driver": "10 - Pierre Gasly",
+   "session": "Free Practice 2",
+   "session_class": "practice",
+   "fact": "Car 10 unnecessarily impeded Car 27 in turn 4.",
+   "infringement": "Breach of Article B4.1.1 of the FIA F1 Regulations.",
+   "offence": "impeding",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0391,
+    "warning": 0.5809,
+    "reprimand": 0.0197,
+    "fine": 0.0352,
+    "time_5s": 0.0044,
+    "time_10s": 0.0227,
+    "grid": 0.2865,
+    "lap_deleted": 0.0021,
+    "severe": 0.0095
+   },
+   "predicted": "warning",
+   "p": 0.5809,
+   "baseline": "nfa",
+   "baseline_p": 0.3116,
+   "precedents": [
+    {
+     "id": "2026-barcelona-catalunya-grand-prix-40",
+     "sim": 0.857,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-bahrain-grand-prix-26",
+     "sim": 0.608,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-monaco-grand-prix-30",
+     "sim": 0.597,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-italian-grand-prix-28",
+     "sim": 0.579,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-japanese-grand-prix-44",
+     "sim": 0.577,
+     "cls": "warning"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_unnecessarily_impeding_of_car_27.pdf",
+    "title": "Doc 26 - Infringement - Car 10 - Unnecessarily impeding of Car 27",
+    "fia_published": "04.12.26 16:55",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_unnecessarily_impeding_of_car_27.pdf",
+    "seen_at": "2026-12-04T20:28:45Z",
+    "text": "Driver: Reprimand (Driving). This is the driver\u2019s first reprimand of the season.",
+    "cls": "reprimand"
+   },
+   "result": "miss"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_unnecessarily_impeding_of_car_81.pdf",
+   "kind": "blind",
+   "title": "Doc 27 - Infringement - Car 18 - Unnecessarily impeding of Car 81",
+   "fia_published": "04.12.26 17:02",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_unnecessarily_impeding_of_car_81.pdf",
+   "predicted_at": "2026-12-04T20:28:45Z",
+   "cars": [
+    18
+   ],
+   "driver": "18 - Lance Stroll",
+   "session": "Free Practice 2",
+   "session_class": "practice",
+   "fact": "Car 18 unnecessarily impeded Car 81 after turn 2.",
+   "infringement": "Breach of Article B4.1.1 of the FIA F1 Regulations.",
+   "offence": "impeding",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0463,
+    "warning": 0.6393,
+    "reprimand": 0.0175,
+    "fine": 0.0383,
+    "time_5s": 0.0108,
+    "time_10s": 0.0121,
+    "grid": 0.226,
+    "lap_deleted": 0.0016,
+    "severe": 0.008
+   },
+   "predicted": "warning",
+   "p": 0.6393,
+   "baseline": "nfa",
+   "baseline_p": 0.3116,
+   "precedents": [
+    {
+     "id": "2026-monaco-grand-prix-30",
+     "sim": 0.671,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-hungarian-grand-prix-36",
+     "sim": 0.656,
+     "cls": "grid"
+    },
+    {
+     "id": "2026-italian-grand-prix-28",
+     "sim": 0.651,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-barcelona-catalunya-grand-prix-40",
+     "sim": 0.608,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-bahrain-grand-prix-26",
+     "sim": 0.603,
+     "cls": "warning"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_unnecessarily_impeding_of_car_81.pdf",
+    "title": "Doc 27 - Infringement - Car 18 - Unnecessarily impeding of Car 81",
+    "fia_published": "04.12.26 17:02",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_unnecessarily_impeding_of_car_81.pdf",
+    "seen_at": "2026-12-04T20:28:45Z",
+    "text": "Driver: Reprimand (Driving). This is the driver\u2019s second reprimand of the season.",
+    "cls": "reprimand"
+   },
+   "result": "miss"
   }
  ]
 }
