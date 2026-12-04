@@ -1,1 +1,79 @@
-{"event": "Abu Dhabi Grand Prix", "season": 2026, "started": "2026-12-03T14:00:00Z", "updated": "2026-12-03T14:00:00Z", "entries": []}
+{
+ "event": "Abu Dhabi Grand Prix",
+ "season": 2026,
+ "started": "2026-12-03T14:00:00Z",
+ "updated": "2026-12-04T11:10:07Z",
+ "entries": [
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
+   "kind": "blind",
+   "title": "Doc 15 - Infringement - Car 27 - Pit Lane Speeding",
+   "fia_published": "04.12.26 11:48",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
+   "predicted_at": "2026-12-04T11:10:07Z",
+   "cars": [
+    27
+   ],
+   "driver": "27 - Nico Hulkenberg",
+   "session": "Free Practice 1",
+   "session_class": "practice",
+   "fact": "Pit lane speeding \u2013 85.9 km/h",
+   "infringement": "Breach of Article B1.6.3a of the FIA F1 Regulations.",
+   "offence": "pit_lane_speeding",
+   "turn": null,
+   "trained_on": 423,
+   "probs": {
+    "nfa": 0.0078,
+    "warning": 0.0054,
+    "reprimand": 0.0088,
+    "fine": 0.8831,
+    "time_5s": 0.0357,
+    "time_10s": 0.0031,
+    "grid": 0.0059,
+    "lap_deleted": 0.001,
+    "severe": 0.0491
+   },
+   "predicted": "fine",
+   "p": 0.8831,
+   "baseline": "fine",
+   "baseline_p": 0.535,
+   "precedents": [
+    {
+     "id": "2026-barcelona-catalunya-grand-prix-33",
+     "sim": 1.0,
+     "cls": "fine"
+    },
+    {
+     "id": "2026-barcelona-catalunya-grand-prix-21",
+     "sim": 0.85,
+     "cls": "fine"
+    },
+    {
+     "id": "2026-canadian-grand-prix-18",
+     "sim": 0.85,
+     "cls": "fine"
+    },
+    {
+     "id": "2026-hungarian-grand-prix-13",
+     "sim": 0.85,
+     "cls": "fine"
+    },
+    {
+     "id": "2026-monaco-grand-prix-49",
+     "sim": 0.85,
+     "cls": "fine"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
+    "title": "Doc 15 - Infringement - Car 27 - Pit Lane Speeding",
+    "fia_published": "04.12.26 11:48",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
+    "seen_at": "2026-12-04T11:10:07Z",
+    "text": "The competitor (Audi Revolut F1 Team) is fined \u20ac600.",
+    "cls": "fine"
+   },
+   "result": "hit"
+  }
+ ]
+}

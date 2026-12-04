@@ -66,7 +66,7 @@ def title_incident(title: str) -> dict:
 def pdf_for(row: dict, season: int):
     p = fetch.DATA / "pdf" / str(season) / row["name"]
     if not p.exists():
-        r = fetch.get(BASE + row["href"])
+        r = fetch.get(BASE + row["href"], wait_on_429=False)  # a throttled summons falls back to its title at once
         if r.status_code != 200 or not r.content.startswith(b"%PDF"):
             return None
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +79,7 @@ def prediction(eng: Engine, inc: dict) -> dict:
     q = eng.vec.transform([text_of(inc)])
     idx, sims = eng.neighbours(q)
     top = int(p["model"].argmax())
-    return {"probs": {c: round(float(x), 4) for c, x in zip(CLASSES, p["model"])}, "predicted": CLASSES[top],
+    return {"trained_on": len(eng.train), "probs": {c: round(float(x), 4) for c, x in zip(CLASSES, p["model"])}, "predicted": CLASSES[top],
             "p": round(float(p["model"][top]), 4), "baseline": CLASSES[int(p["baseline"].argmax())],
             "baseline_p": round(float(p["baseline"].max()), 4),
             "precedents": [{"id": eng.train[i]["id"], "sim": round(float(s), 3), "cls": target(eng.train[i])} for i, s in zip(idx[:5], sims[:5])]}
