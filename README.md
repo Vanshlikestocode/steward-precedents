@@ -1,6 +1,6 @@
 # Precedent
 
-**What did the stewards do last time?** Every Formula One stewards' decision since 2019, searchable by incident.
+**What did the stewards do last time?** Formula One stewards' decisions, searchable by incident.
 
 Describe an incident (or pick one from this weekend) and Precedent finds the most similar past stewards' decisions,
 shows what each one got with a link to the FIA document, and predicts the penalty with a probability built from
@@ -26,7 +26,7 @@ _Filled in from `reports/backtest.json` once the full corpus is parsed._
 |---|---|
 | `fetch.py` | Polite, cached crawl of the FIA's public F1 document pages (one request every 3 s or slower, backs off on 429) |
 | `parse.py` | Decision PDF -> structured incident: driver, session, Fact, Infringement, Decision, Reason, cited articles, turn, penalty class, offence class by rules |
-| `llm.py` | Offline labelling with a local Ollama model (llama3.2) for incidents the rules leave in a generic bucket; merges into `data/corpus.jsonl` |
+| `llm.py` | Merges into `data/corpus.jsonl`. Optional offline labelling with a local Ollama model for incidents the rules leave in a generic bucket: not used yet, because llama3.2 got about 3 of 8 hand-checked labels right and llama3 8B was too slow, so offences are labelled by rules |
 | `model.py` | TF-IDF retrieval + precedent vote + logistic model; held-out backtest against the "most common penalty for the offence" baseline |
 | `export.py` | Everything the browser needs to run the same engine (`web/public/data/model.json`) and parity fixtures |
 | `circuits.py` | Circuit outlines (bacinger/f1-circuits, MIT) with turn positions estimated from the outline's sharpest bends |
@@ -43,7 +43,7 @@ python -m venv .venv && .venv/bin/pip install requests pypdf numpy scikit-learn 
 PYTHONPATH=engine .venv/bin/python -m stewards.fetch index      # event pages -> data/index.json
 PYTHONPATH=engine .venv/bin/python -m stewards.fetch pdf        # ~680 MB of decision PDFs, rate-limited
 PYTHONPATH=engine .venv/bin/python -m stewards.parse            # -> data/incidents.jsonl
-ollama serve & PYTHONPATH=engine .venv/bin/python -m stewards.llm label && PYTHONPATH=engine .venv/bin/python -m stewards.llm merge
+PYTHONPATH=engine .venv/bin/python -m stewards.llm merge          # -> data/corpus.jsonl (rules only unless data/labels.jsonl exists)
 PYTHONPATH=engine .venv/bin/python -m stewards.model backtest   # scorecard
 PYTHONPATH=engine .venv/bin/python -m stewards.model export     # browser model
 PYTHONPATH=engine .venv/bin/python -m stewards.circuits
@@ -55,7 +55,10 @@ Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types we
 
 ## Data and limits
 
-Source: the FIA's public stewards' decision documents (each case links to its PDF). Circuit outlines from
+Source: the FIA's public stewards' decision documents (each case links to its PDF). The FIA lists 2,065 decision
+documents for 2019-2026; the FIA throttles downloads, so the corpus fills in season by season, newest first, with
+Internet Archive copies when the FIA says to slow down. The scorecard page shows, per season, how many are downloaded
+and parsed; seasons with only a handful parsed are searchable but left out of the backtest. Circuit outlines from
 [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT); turn positions are estimated from the outline,
 so a pin can sit one corner off. Independent and non-commercial; not affiliated with the FIA, Formula 1 or any team.
 

@@ -29,7 +29,7 @@ export function Lookup() {
 function Loading() {
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6" aria-busy="true">
-      <p className="text-muted">Loading every stewards&apos; decision since 2019…</p>
+      <p className="text-muted">Loading the stewards&apos; decisions…</p>
     </main>
   );
 }
@@ -99,8 +99,9 @@ function LookupReady({ model, circuits }: { model: Model; circuits: Circuits }) 
       <div className="order-1 min-w-0 lg:order-2">
         <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">What did the stewards do last time?</h1>
         <p className="mt-2 max-w-[60ch] text-[17px] text-muted">
-          Describe an incident. It is matched against {model.cases.length.toLocaleString()} stewards&apos; decisions since 2019; the
-          closest cases and what they got become the prediction.
+          Describe an incident. It is matched against {model.cases.length.toLocaleString()} parsed stewards&apos; decisions; the
+          closest cases and what they got become the prediction.{" "}
+          {model.coverage && <a href="/scorecard#coverage" className="underline underline-offset-4">Which seasons are in so far</a>}
         </p>
 
         <form className="mt-5 rounded-[var(--radius-panel)] border border-edge bg-raised p-4" onSubmit={(e) => {
@@ -198,7 +199,7 @@ function LookupReady({ model, circuits }: { model: Model; circuits: Circuits }) 
           </label>
         </div>
         <p className="text-[15px] text-muted">
-          {atCircuit.length} decisions here since 2019, {Object.values(pins).reduce((a, b) => a + b, 0)} of them name a turn. Pick a turn
+          {atCircuit.length} parsed decisions here, {Object.values(pins).reduce((a, b) => a + b, 0)} of them name a turn. Pick a turn
           to read them.
         </p>
         <div className="mt-2 aspect-[4/3] w-full rounded-[var(--radius-panel)] bg-gravel/60 p-2">

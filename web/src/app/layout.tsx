@@ -10,7 +10,7 @@ const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin
 export const metadata: Metadata = {
   title: "Precedent: what did the stewards do last time?",
   description:
-    "Every Formula One stewards' decision since 2019, searchable by incident. Describe what happened and see the closest past cases, what they got, and a predicted penalty with its probability.",
+    "Formula One stewards' decisions, searchable by incident. Describe what happened and see the closest past cases, what they got, and a predicted penalty with its probability.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

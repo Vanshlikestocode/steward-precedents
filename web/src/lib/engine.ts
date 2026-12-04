@@ -13,6 +13,7 @@ export type Model = {
   classes: string[]; class_names: Record<string, string>; offence_names: Record<string, string>; on_track: string[];
   session_words: Record<string, string>; terms: string[]; idf: number[]; coef: number[][]; intercept: number[];
   baseline: Record<string, number[]>; global_prior: number[]; cases: Case[];
+  coverage: Record<string, { documents: number; downloaded: number; incidents: number }>;
 };
 
 export type Query = { session: string; text: string; offence: string };

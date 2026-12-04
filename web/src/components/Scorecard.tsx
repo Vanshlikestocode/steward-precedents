@@ -90,6 +90,8 @@ export function Scorecard() {
         </p>
       </section>
 
+      {model?.coverage && <Coverage cov={model.coverage} />}
+
       <section className="mt-8 space-y-8">
         <Table s={card.on_track} caption={`On-track incidents, ${span} (held out)`} />
         <Table s={card.all} caption={`Every decision, ${span} (held out)`} />
@@ -194,5 +196,36 @@ export function Scorecard() {
         ))}
       </ol>
     </main>
+  );
+}
+
+// Honest about what is in the corpus: the FIA lists every decision document, not all are downloaded or parsed yet.
+function Coverage({ cov }: { cov: Record<string, { documents: number; downloaded: number; incidents: number }> }) {
+  const rows = Object.entries(cov);
+  const total = (k: "documents" | "downloaded" | "incidents") => rows.reduce((a, [, c]) => a + c[k], 0);
+  return (
+    <section id="coverage" className="mt-8 scroll-mt-20">
+      <h2 className="text-xl font-bold">What the data covers</h2>
+      <p className="max-w-[70ch] text-[15px] text-muted">
+        The FIA lists {total("documents").toLocaleString()} decision documents since 2019. So far {total("downloaded").toLocaleString()} are
+        downloaded and {total("incidents").toLocaleString()} are parsed into incidents (a document can fail to parse, or repeat an earlier one).
+        Seasons with only a few documents are in the search corpus but not in the scorecard. Offences are labelled by rules; labelling with a
+        local language model is planned.
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-[15px]">
+          <thead className="text-left text-muted">
+            <tr><th className="px-3 py-2 font-medium">Season</th><th className="px-3 py-2 text-right font-medium">FIA decision documents</th>
+              <th className="px-3 py-2 text-right font-medium">Downloaded</th><th className="px-3 py-2 text-right font-medium">Parsed incidents</th></tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {rows.map(([s, c]) => (
+              <tr key={s}><td className="px-3 py-2">{s}</td><td className="px-3 py-2 text-right">{c.documents}</td>
+                <td className="px-3 py-2 text-right">{c.downloaded}</td><td className="px-3 py-2 text-right">{c.incidents}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

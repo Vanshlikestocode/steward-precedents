@@ -194,8 +194,10 @@ def main() -> None:
     rows = load()
     params_file = ROOT / "reports" / "params.json"
     if a.cmd == "backtest":
-        have = sorted({r["season"] for r in rows})
-        # tune on 2023 when earlier seasons exist to train it; with only recent seasons, on the second one
+        counts = Counter(r["season"] for r in rows)
+        have = sorted(s for s, n in counts.items() if n >= 50)
+        rows = [r for r in rows if r["season"] in have]  # a season with only a handful of documents parsed is left out of the backtest
+        # tune on 2023 when earlier full seasons exist to train it; with only recent seasons, on the second one
         tune_season = 2023 if have[0] < 2023 else have[1]
         params = tune(rows, tune_season)
         seasons = [s for s in have if s > tune_season]

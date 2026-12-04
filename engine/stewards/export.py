@@ -10,6 +10,7 @@ import json
 import numpy as np
 
 from .circuits import circuit_for
+from .fetch import load_index, pdf_path
 from .model import CLASS_NAMES, CLASSES, SESSION_WORDS, WEB, Engine, text_of
 from .parse import OFFENCE_NAMES, ON_TRACK
 
@@ -21,6 +22,19 @@ def case_card(r: dict) -> dict:
             "infringement": r["infringement"], "decision": r["decision"], "reason": r["reason"][:700], "penalty": r["penalty"],
             "cls": next(c for c in CLASSES if c == r["cls"]), "offence": r["offence"], "points": r["points"], "turn": r["turn"],
             "circuit": c[0] if c else None, "url": r["url"], "published": r["published"], "circ": r.get("circumstances", [])}
+
+
+def coverage(rows: list[dict]) -> dict:
+    """Per season: decision documents the FIA lists, how many are downloaded, how many became incidents. Shown on the site."""
+    out: dict = {}
+    for d in load_index():
+        if d["decision"]:
+            c = out.setdefault(str(d["season"]), {"documents": 0, "downloaded": 0, "incidents": 0})
+            c["documents"] += 1
+            c["downloaded"] += pdf_path(d).exists()
+    for r in rows:
+        out.setdefault(str(r["season"]), {"documents": 0, "downloaded": 0, "incidents": 0})["incidents"] += 1
+    return dict(sorted(out.items()))
 
 
 def export(rows: list[dict], params: dict) -> dict:
@@ -46,7 +60,7 @@ def export(rows: list[dict], params: dict) -> dict:
         "terms": terms, "idf": [round(float(x), 5) for x in eng.vec.idf_],
         "coef": [[round(float(x), 4) for x in row] for row in coef], "intercept": [round(float(x), 4) for x in intercept],
         "baseline": {o: [round(float(x), 5) for x in p] for o, p in eng.by_offence.items()},
-        "global_prior": [round(float(x), 5) for x in eng.global_prior], "cases": cases,
+        "global_prior": [round(float(x), 5) for x in eng.global_prior], "cases": cases, "coverage": coverage(rows),
     }
     WEB.mkdir(parents=True, exist_ok=True)
     (WEB / "model.json").write_text(json.dumps(out, separators=(",", ":")))
