@@ -73,3 +73,22 @@ def test_summons_title_fallback():
     t = live.title_incident("Doc 12 - Summons - Cars 1 and 16 - Turn 1 incident in Q2")
     assert (t["cars"], t["session_class"], t["turn"]) == ([1, 16], "qualifying", 1)
     assert live.title_incident("Doc 9 - Summons - Car 4 - Collision with Car 81")["session_class"] == "race"
+
+
+def test_answered_and_paired_summons_are_not_predicted(tmp_path, monkeypatch):
+    eng = Engine(k=4, c=1.0).fit(corpus())
+    docs = [doc(18, "summons18", "Summons - Car 10 - Alleged impeding of Car 27"), doc(19, "summons19", "Summons - Car 27 - Alleged impeding by Car 10"),
+            doc(20, "summons20", "Summons - Car 81 - Alleged impeding by Car 18"),
+            doc(26, "d2026_infringement_-_car_81_-_impeding", "Infringement - Car 81 - Unnecessarily impeding of Car 18")]
+    sm = SUMMONS.replace("22 - Test Driver", "10 - Test Driver")
+    texts = {"summons18.pdf": sm, "summons19.pdf": sm, "summons20.pdf": sm, docs[3]["name"]: DECISION.replace("22 - Test Driver", "81 - Other")}
+    monkeypatch.setattr(live, "EXAM", tmp_path / "exam.json")
+    monkeypatch.setattr(live, "cached_html", lambda path, refresh=False: "")
+    monkeypatch.setattr(live, "event_docs", lambda html: list(docs))
+    monkeypatch.setattr(live, "pdf_for", lambda row, season: row["name"])
+    monkeypatch.setattr(live, "pdf_text", lambda p: texts[p])
+    live.poll_once(eng, "Abu Dhabi Grand Prix", 2026)
+    ex = json.loads((tmp_path / "exam.json").read_text())
+    # Doc 18 predicted; Doc 19 is the same incident; Doc 20 was answered by Doc 26 before the watcher saw it
+    assert [(e["kind"], e["title"][:6]) for e in ex["entries"]] == [("summons", "Doc 18"), ("blind", "Doc 26")]
+    assert ex["entries"][0]["decision"] is None

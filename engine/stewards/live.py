@@ -99,9 +99,18 @@ def poll_once(eng: Engine, event: str, season: int) -> bool:
     ex = load_exam(event, season)
     known = {e["key"] for e in ex["entries"]} | {e["decision"]["key"] for e in ex["entries"] if e.get("decision")}
     changed = False
+    num = lambda d: int(re.search(r"Doc (\d+)", d["title"] or "Doc 0").group(1))
+    tcars = lambda d: set(cars_in(d["title"] or ""))
     # oldest first, so a summons is always handled before the decision that answers it
-    for d in sorted(docs, key=lambda d: int(re.search(r"Doc (\d+)", d["title"] or "Doc 0").group(1))):
+    for d in sorted(docs, key=num):
         if d["href"] in known or not (is_summons(d["name"]) or is_decision(d["name"])):
+            continue
+        if is_summons(d["name"]) and (
+            # already answered (the watcher was down): a prediction now would not be made before the decision
+            any(is_decision(x["name"]) and num(x) > num(d) and tcars(x) & tcars(d) for x in docs)
+            # both drivers of one incident are often summoned: one prediction per incident
+            or any(e["kind"] == "summons" and not e["decision"] and tcars(e) & tcars(d) for e in ex["entries"])
+        ):
             continue
         p = pdf_for(d, season)
         if not p and not is_summons(d["name"]):
@@ -122,7 +131,8 @@ def poll_once(eng: Engine, event: str, season: int) -> bool:
             dec["offence"] = dec["offence_rule"]
             outcome = {"key": d["href"], "title": d["title"], "fia_published": d["published"], "url": BASE + d["href"], "seen_at": now(),
                        "text": dec["decision"], "cls": target(dec)}
-            open_s = [e for e in ex["entries"] if e["kind"] == "summons" and not e["decision"] and set(e["cars"]) & set(dec["cars"])]
+            open_s = [e for e in ex["entries"] if e["kind"] == "summons" and not e["decision"]
+                      and (set(e["cars"]) & set(dec["cars"]) or tcars(e) & tcars(d))]
             if open_s:
                 e = max(open_s, key=lambda e: len(set(e["fact"].lower().split()) & set(dec["fact"].lower().split())))
                 e["decision"], e["result"] = outcome, "hit" if e["predicted"] == outcome["cls"] else "miss"
