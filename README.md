@@ -16,7 +16,29 @@ the public only has the decision PDFs, one by one. Precedent reads all of them a
 
 ## How accurate it is
 
-_Filled in from `reports/backtest.json` once the full corpus is parsed._
+Held-out test: each season of 2025 and 2026 is predicted by an engine trained only on the seasons before it
+(from 2023), from the incident as the FIA described it before the outcome (session, Fact, Infringement). Settings were
+tuned on 2024 only. The baseline knows the offence and always says its most common penalty.
+
+| On-track judgement calls, 2025-2026 (401 incidents) | Right first time | In top two | Log loss |
+|---|---|---|---|
+| Precedent engine (published) | 58% | 75% | 1.227 |
+| Logistic model alone | 59% | 75% | 1.207 |
+| Precedent vote alone | 42% | 66% | 1.590 |
+| Baseline: most common for the offence | 40% | 59% | 1.634 |
+
+On all 555 held-out decisions, including fixed-tariff offences, the engine is right 67% of the time against 48%.
+
+Where it is wrong:
+- The stewards change tariffs. In 2026 "exceeded the time limit between the Safety Car lines" got warnings where
+  earlier seasons got reprimands, and the engine said reprimand with confidence, several times.
+- Erratic driving (32%) and yellow flags (45%, behind the 50% baseline) are poorly predicted: the Fact rarely says
+  how dangerous the move was, and that is what decides the penalty.
+- Track-limits lap deletions written as a table of cars and times parse badly and are predicted as no further action.
+- The logistic model alone is slightly better than the published blend; the blend is kept because its precedents are
+  what the page shows as the reasoning.
+
+The full scorecard, with calibration, per-offence results, confusion and the worst misses, is on `/scorecard`.
 
 ## How it works
 

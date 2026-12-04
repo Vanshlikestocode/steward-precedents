@@ -213,7 +213,7 @@ function Coverage({ cov }: { cov: Record<string, { documents: number; downloaded
         local language model is planned.
       </p>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[420px] text-[15px]">
+        <table className="w-full text-[14px] sm:text-[15px]">
           <thead className="text-left text-muted">
             <tr><th className="px-3 py-2 font-medium">Season</th><th className="px-3 py-2 text-right font-medium">FIA decision documents</th>
               <th className="px-3 py-2 text-right font-medium">Downloaded</th><th className="px-3 py-2 text-right font-medium">Parsed incidents</th></tr>

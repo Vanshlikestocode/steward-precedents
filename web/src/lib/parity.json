@@ -4,89 +4,89 @@
   "text": "The gearbox has been changed. Breach of Article 23.5 a) of the FIA Formula One Sporting Regulations.",
   "offence": "power_unit",
   "model": [
-   0.00945,
-   0.00416,
-   0.0043,
-   0.00788,
-   0.00569,
-   0.0052,
-   0.95888,
-   0.00064,
-   0.0038
+   0.00801,
+   0.00356,
+   0.0058,
+   0.0077,
+   0.00423,
+   0.00417,
+   0.96134,
+   0.00049,
+   0.0047
   ],
   "neighbours": [
    "2019-russian-grand-prix-35",
    "2020-turkish-grand-prix-50",
    "2019-singapore-grand-prix-36",
-   "2021-mexican-grand-prix-16",
-   "2025-qatar-grand-prix-29"
+   "2023-saudi-arabian-grand-prix-19",
+   "2021-mexican-grand-prix-16"
   ],
   "sims": [
    1.0,
-   0.6929,
-   0.472,
-   0.3794,
-   0.3776
+   0.6964,
+   0.4735,
+   0.3835,
+   0.3833
   ]
  },
  {
   "session": "qualifying",
-  "text": "The following Power Unit element has been used: 5th Internal Combustion Engine (ICE) The Power Unit element was replaced without the approval of the FIA Technical Delegate during Parc Ferme. Breach of Article 28.2 and 40.3 of the FIA Formula One Sporting Regulations.",
-  "offence": "power_unit",
+  "text": "The cars below exceeded the 1:36.0 time limit between the Safety Car lines. No Car Driver Competitor Time of Day Lap 1 22 Yuki Tsunoda Oracle Red Bull Racing 15:06:55 L3 (Q1) 2 12 Kimi Antonelli Mercedes-AMG PETRONAS F1 Team 15:08:09 L4 (Q1) 3 81 Oscar Piastri McLaren Formula 1 Team 15:10:58 L5 (Q1) 4 81 Oscar Piastri McLaren Formula 1 Team 15:24:34 L8 (Q1) 5 6 Isack Hadjar Visa Cash App Racing Bulls F1 Team 15:25:42 L5 (Q1) 6 23 Alexander Albon Atlassian Williams Racing 15:26:21 L8 (Q1) 7 12 Kimi Antonelli Mercedes-AMG PETRONAS F1 Team 15:52:29 L13 (Q2) Alleged breach of Article 33.4 of the FIA Formula One Sporting Regulations and Article 12.2.1 i) of the FIA International Sporting Code (non-compliance with the Race Director\u2019s Event Notes, item 1, document 18)",
+  "offence": "safety_car_vsc",
   "model": [
-   0.00605,
-   0.00315,
-   0.00275,
-   0.00391,
-   0.00376,
-   0.00258,
-   0.97407,
-   0.0004,
-   0.00333
+   0.9612,
+   0.00692,
+   0.01009,
+   0.005,
+   0.00443,
+   0.00285,
+   0.00473,
+   0.00132,
+   0.00346
   ],
   "neighbours": [
-   "2025-s-o-paulo-grand-prix-55",
-   "2025-belgian-grand-prix-56",
-   "2025-belgian-grand-prix-57",
-   "2025-canadian-grand-prix-46",
-   "2025-hungarian-grand-prix-31"
+   "2025-british-grand-prix-26",
+   "2025-austrian-grand-prix-27",
+   "2025-chinese-grand-prix-60",
+   "2025-japanese-grand-prix-37",
+   "2025-abu-dhabi-grand-prix-34"
   ],
   "sims": [
    1.0,
-   0.5965,
-   0.5927,
-   0.5915,
-   0.5733
+   0.704,
+   0.6996,
+   0.6048,
+   0.5773
   ]
  },
  {
   "session": "race",
-  "text": "Car 43 allegedly caused a collision with Car 55 at turn 8. Alleged breach of Appendix L, Chapter IV, Article 2 d) of the FIA International Sporting Code.",
-  "offence": "collision",
+  "text": "Car 12 was released in an unsafe manner into the path of Car 43. Breach of Article B1.6.2a of the FIA F1 Regulations.",
+  "offence": "unsafe_release",
   "model": [
-   0.6099,
-   0.00287,
-   0.00324,
-   0.00276,
-   0.01541,
-   0.31024,
-   0.05235,
-   0.00107,
-   0.00216
+   0.03013,
+   0.07882,
+   0.01795,
+   0.35692,
+   0.43891,
+   0.02037,
+   0.01285,
+   0.00233,
+   0.04173
   ],
   "neighbours": [
-   "2026-monaco-grand-prix-90",
-   "2025-saudi-arabian-grand-prix-45",
-   "2024-abu-dhabi-grand-prix-47",
-   "2026-bahrain-grand-prix-52",
-   "2025-italian-grand-prix-43"
+   "2026-s-o-paulo-grand-prix-80",
+   "2026-las-vegas-grand-prix-45",
+   "2026-canadian-grand-prix-76",
+   "2025-australian-grand-prix-43",
+   "2026-dutch-grand-prix-42"
   ],
   "sims": [
    1.0,
-   0.7093,
-   0.6745,
-   0.6634,
-   0.6553
+   0.8198,
+   0.6387,
+   0.5459,
+   0.544
   ]
  },
  {
@@ -94,15 +94,15 @@
   "text": "Car 1 caused a collision with Car 16 at Turn 1 on lap 1 ",
   "offence": "collision",
   "model": [
-   0.12819,
-   0.0234,
-   0.03203,
-   0.01783,
-   0.03809,
-   0.55194,
-   0.18586,
-   0.0032,
-   0.01945
+   0.09868,
+   0.02352,
+   0.03047,
+   0.01505,
+   0.03664,
+   0.57166,
+   0.2033,
+   0.00276,
+   0.01792
   ],
   "neighbours": [
    "2025-dutch-grand-prix-53",
@@ -112,11 +112,11 @@
    "2025-austrian-grand-prix-45"
   ],
   "sims": [
-   0.5487,
-   0.5155,
-   0.5079,
-   0.4557,
-   0.4432
+   0.5517,
+   0.5274,
+   0.5245,
+   0.4535,
+   0.4465
   ]
  },
  {
@@ -124,29 +124,29 @@
   "text": "Unnecessarily impeding Car 44 at Turn 9 ",
   "offence": "impeding",
   "model": [
-   0.15825,
-   0.27081,
-   0.03974,
-   0.02566,
-   0.02977,
-   0.03988,
-   0.41804,
-   0.00437,
-   0.01347
+   0.12517,
+   0.26619,
+   0.15812,
+   0.02997,
+   0.027,
+   0.06873,
+   0.30694,
+   0.00452,
+   0.01336
   ],
   "neighbours": [
    "2024-british-grand-prix-19",
+   "2024-saudi-arabian-grand-prix-16",
    "2024-australian-grand-prix-36",
-   "2025-canadian-grand-prix-38",
-   "2025-japanese-grand-prix-38",
-   "2026-hungarian-grand-prix-36"
+   "2023-belgian-grand-prix-31",
+   "2023-singapore-grand-prix-28"
   ],
   "sims": [
-   0.544,
-   0.4932,
-   0.3707,
-   0.3446,
-   0.3227
+   0.4654,
+   0.45,
+   0.4146,
+   0.4024,
+   0.4
   ]
  }
 ]
