@@ -99,7 +99,7 @@ function LookupReady({ model, circuits }: { model: Model; circuits: Circuits }) 
       <div className="order-1 min-w-0 lg:order-2">
         <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">What did the stewards do last time?</h1>
         <p className="mt-2 max-w-[60ch] text-[17px] text-muted">
-          Describe an incident. It is matched against {model.cases.length.toLocaleString()} parsed stewards&apos; decisions; the
+          A free, public search of F1 stewards&apos; decisions from the FIA&apos;s published documents. Describe an incident. It is matched against {model.cases.length.toLocaleString()} parsed stewards&apos; decisions; the
           closest cases and what they got become the prediction.{" "}
           {model.coverage && <a href="/scorecard#coverage" className="underline underline-offset-4">Which seasons are in so far</a>}
         </p>

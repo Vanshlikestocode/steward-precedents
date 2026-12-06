@@ -1,17 +1,17 @@
 # Precedent
 
-**What did the stewards do last time?** Formula One stewards' decisions, searchable by incident.
+**What did the stewards do last time?** A free, public search of Formula One stewards' decisions, built from the
+FIA's published decision documents. No sign-up.
 
 Describe an incident (or pick one from this weekend) and Precedent finds the most similar past stewards' decisions,
 shows what each one got with a link to the FIA document, and predicts the penalty with a probability built from
 those cases. The circuit map pins every decision at the turn where it happened.
 
-Live: _not deployed yet_. Scorecard: `/scorecard`. Live exam: `/exam`.
+Live: https://steward-precedents.vercel.app. Scorecard: `/scorecard`. Live exam: `/exam`.
 
 ## Why this exists
 
-Every race weekend fans and writers argue that a penalty was inconsistent with an earlier one, and sim-racing league
-stewards have to judge incidents with no precedent book at all. The FIA keeps its own precedent archive internal;
+Every race weekend fans and writers argue that a penalty was inconsistent with an earlier one. The FIA keeps its own precedent archive internal;
 the public only has the decision PDFs, one by one. Precedent reads all of them and puts them side by side.
 
 ## How accurate it is

@@ -17,7 +17,7 @@ export function SiteNav() {
         <Link href="/" className="mr-auto flex items-center gap-2 font-bold tracking-tight">
           <Mark />
           <span className="text-lg">Precedent</span>
-          <span className="hidden text-sm font-normal text-muted md:inline">stewards&apos; decisions, looked up</span>
+          <span className="hidden text-sm font-normal text-muted md:inline">F1 stewards&apos; decisions, free to search</span>
         </Link>
         {LINKS.map((l) => {
           const on = l.href === "/" ? path === "/" : path.startsWith(l.href);
