@@ -2,7 +2,7 @@
  "event": "Abu Dhabi Grand Prix",
  "season": 2026,
  "started": "2026-12-03T14:00:00Z",
- "updated": "2026-12-06T13:09:01Z",
+ "updated": "2026-12-06T18:47:14Z",
  "entries": [
   {
    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
@@ -354,6 +354,503 @@
     "seen_at": "2026-12-06T13:09:01Z",
     "text": "No further action. Reasons The Stewards thoroughly reviewed Marshalling/Positioning data, timing data, on-board cameras and CCTV cameras. The driver concerned stayed at or above speeds necessary to stay below 1:35.0 around the vast majority of the circuit. However, in all cases the Stewards determined that the driver took appropriate actions to not impede other drivers, and in all cases, the driver slowed down significantly to allow other drivers to pass while giving those drivers a clear track. The Stewards therefore determine that the driver concerned did not drive \u201cunnecessarily slowly\u201d, and that they were above the maximum time because they took appropriate steps, and we therefore take no further action. Note",
     "cls": "nfa"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf",
+   "kind": "blind",
+   "title": "Doc 49 - Infringement - Car 10 - Causing a collision with Car 41",
+   "fia_published": "06.12.26 14:40",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf",
+   "predicted_at": "2026-12-06T18:46:55Z",
+   "cars": [
+    10
+   ],
+   "driver": "10 - Pierre Gasly",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 10 made contact with Car 41 in turn 7",
+   "infringement": "Breach of Appendix L, Chapter IV, Article 2 d) of the FIA International Sporting Code.",
+   "offence": "collision",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0724,
+    "warning": 0.0235,
+    "reprimand": 0.0229,
+    "fine": 0.0142,
+    "time_5s": 0.2088,
+    "time_10s": 0.3196,
+    "grid": 0.3248,
+    "lap_deleted": 0.0037,
+    "severe": 0.0101
+   },
+   "predicted": "grid",
+   "p": 0.3248,
+   "baseline": "time_10s",
+   "baseline_p": 0.3737,
+   "precedents": [
+    {
+     "id": "2026-las-vegas-grand-prix-61",
+     "sim": 0.735,
+     "cls": "grid"
+    },
+    {
+     "id": "2026-s-o-paulo-grand-prix-79",
+     "sim": 0.71,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-azerbaijan-grand-prix-66",
+     "sim": 0.611,
+     "cls": "grid"
+    },
+    {
+     "id": "2025-hungarian-grand-prix-40",
+     "sim": 0.548,
+     "cls": "time_10s"
+    },
+    {
+     "id": "2026-dutch-grand-prix-68",
+     "sim": 0.535,
+     "cls": "time_10s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf",
+    "title": "Doc 49 - Infringement - Car 10 - Causing a collision with Car 41",
+    "fia_published": "06.12.26 14:40",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_10_-_causing_a_collision_with_car_41.pdf",
+    "seen_at": "2026-12-06T18:46:55Z",
+    "text": "5 second time penalty.",
+    "cls": "time_5s"
+   },
+   "result": "miss"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_leaving_the_track_multiple_times.pdf",
+   "kind": "blind",
+   "title": "Doc 50 - Infringement - Car 18 - Leaving the track multiple times",
+   "fia_published": "06.12.26 15:17",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_leaving_the_track_multiple_times.pdf",
+   "predicted_at": "2026-12-06T18:46:58Z",
+   "cars": [
+    18
+   ],
+   "driver": "18 - Lance Stroll",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 18 left the track four times without a justifiable reason.",
+   "infringement": "Breach of Article B1.8.6 of the FIA F1 Regulations.",
+   "offence": "track_limits_advantage",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.044,
+    "warning": 0.0073,
+    "reprimand": 0.0536,
+    "fine": 0.011,
+    "time_5s": 0.7509,
+    "time_10s": 0.0501,
+    "grid": 0.0083,
+    "lap_deleted": 0.0038,
+    "severe": 0.0711
+   },
+   "predicted": "time_5s",
+   "p": 0.7509,
+   "baseline": "nfa",
+   "baseline_p": 0.2913,
+   "precedents": [
+    {
+     "id": "2026-british-grand-prix-79",
+     "sim": 0.873,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-81",
+     "sim": 0.846,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-78",
+     "sim": 0.836,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-miami-grand-prix-97",
+     "sim": 0.776,
+     "cls": "severe"
+    },
+    {
+     "id": "2026-british-grand-prix-77",
+     "sim": 0.714,
+     "cls": "time_5s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_leaving_the_track_multiple_times.pdf",
+    "title": "Doc 50 - Infringement - Car 18 - Leaving the track multiple times",
+    "fia_published": "06.12.26 15:17",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_18_-_leaving_the_track_multiple_times.pdf",
+    "seen_at": "2026-12-06T18:46:58Z",
+    "text": "5 second time penalty.",
+    "cls": "time_5s"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf",
+   "kind": "blind",
+   "title": "Doc 51 - Decision - Car 6 - Alleged leaving the track and gaining an advantage",
+   "fia_published": "06.12.26 15:17",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf",
+   "predicted_at": "2026-12-06T18:47:01Z",
+   "cars": [
+    6
+   ],
+   "driver": "6 - Isack Hadjar",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 6 left the track at turn 7 and allegedly gained a lasting advantage",
+   "infringement": "Alleged breach of Article B1.8.6 of the FIA F1 Regulations.",
+   "offence": "track_limits_advantage",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.6883,
+    "warning": 0.0045,
+    "reprimand": 0.0094,
+    "fine": 0.0054,
+    "time_5s": 0.1533,
+    "time_10s": 0.1193,
+    "grid": 0.0031,
+    "lap_deleted": 0.003,
+    "severe": 0.0137
+   },
+   "predicted": "nfa",
+   "p": 0.6883,
+   "baseline": "nfa",
+   "baseline_p": 0.2913,
+   "precedents": [
+    {
+     "id": "2025-spanish-grand-prix-39",
+     "sim": 0.925,
+     "cls": "nfa"
+    },
+    {
+     "id": "2025-saudi-arabian-grand-prix-44",
+     "sim": 0.765,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2024-united-states-grand-prix-69",
+     "sim": 0.699,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2025-spanish-grand-prix-34",
+     "sim": 0.685,
+     "cls": "time_10s"
+    },
+    {
+     "id": "2025-saudi-arabian-grand-prix-46",
+     "sim": 0.685,
+     "cls": "time_10s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf",
+    "title": "Doc 51 - Decision - Car 6 - Alleged leaving the track and gaining an advantage",
+    "fia_published": "06.12.26 15:17",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_6_-_alleged_leaving_the_track_and_gaining_an_advantage.pdf",
+    "seen_at": "2026-12-06T18:47:01Z",
+    "text": "No further action.",
+    "cls": "nfa"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_30_-_leaving_the_track_multiple_times.pdf",
+   "kind": "blind",
+   "title": "Doc 52 - Infringement - Car 30 - Leaving the track multiple times",
+   "fia_published": "06.12.26 15:40",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_30_-_leaving_the_track_multiple_times.pdf",
+   "predicted_at": "2026-12-06T18:47:05Z",
+   "cars": [
+    30
+   ],
+   "driver": "30 - Liam Lawson",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 30 left the track four times without a justifiable reason.",
+   "infringement": "Breach of Article B1.8.6 of the FIA F1 Regulations.",
+   "offence": "track_limits_advantage",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0517,
+    "warning": 0.0073,
+    "reprimand": 0.0693,
+    "fine": 0.0138,
+    "time_5s": 0.6139,
+    "time_10s": 0.1385,
+    "grid": 0.0059,
+    "lap_deleted": 0.0046,
+    "severe": 0.095
+   },
+   "predicted": "time_5s",
+   "p": 0.6139,
+   "baseline": "nfa",
+   "baseline_p": 0.2913,
+   "precedents": [
+    {
+     "id": "2026-miami-grand-prix-97",
+     "sim": 0.772,
+     "cls": "severe"
+    },
+    {
+     "id": "2026-british-grand-prix-79",
+     "sim": 0.749,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-81",
+     "sim": 0.725,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-77",
+     "sim": 0.71,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-78",
+     "sim": 0.705,
+     "cls": "time_5s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_30_-_leaving_the_track_multiple_times.pdf",
+    "title": "Doc 52 - Infringement - Car 30 - Leaving the track multiple times",
+    "fia_published": "06.12.26 15:40",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_30_-_leaving_the_track_multiple_times.pdf",
+    "seen_at": "2026-12-06T18:47:05Z",
+    "text": "5 second time penalty.",
+    "cls": "time_5s"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_23_-_leaving_the_track_multiple_times.pdf",
+   "kind": "blind",
+   "title": "Doc 53 - Infringement - Car 23 - Leaving the track multiple times",
+   "fia_published": "06.12.26 15:40",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_23_-_leaving_the_track_multiple_times.pdf",
+   "predicted_at": "2026-12-06T18:47:08Z",
+   "cars": [
+    23
+   ],
+   "driver": "23 - Alexander Albon",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 23 left the track four times without a justifiable reason.",
+   "infringement": "Breach of Article B1.8.6 of the FIA F1 Regulations.",
+   "offence": "track_limits_advantage",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.054,
+    "warning": 0.0088,
+    "reprimand": 0.0974,
+    "fine": 0.0192,
+    "time_5s": 0.5585,
+    "time_10s": 0.1496,
+    "grid": 0.0067,
+    "lap_deleted": 0.0069,
+    "severe": 0.0989
+   },
+   "predicted": "time_5s",
+   "p": 0.5585,
+   "baseline": "nfa",
+   "baseline_p": 0.2913,
+   "precedents": [
+    {
+     "id": "2026-miami-grand-prix-97",
+     "sim": 0.773,
+     "cls": "severe"
+    },
+    {
+     "id": "2026-british-grand-prix-79",
+     "sim": 0.749,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-81",
+     "sim": 0.726,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-77",
+     "sim": 0.711,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-78",
+     "sim": 0.706,
+     "cls": "time_5s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_23_-_leaving_the_track_multiple_times.pdf",
+    "title": "Doc 53 - Infringement - Car 23 - Leaving the track multiple times",
+    "fia_published": "06.12.26 15:40",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_23_-_leaving_the_track_multiple_times.pdf",
+    "seen_at": "2026-12-06T18:47:08Z",
+    "text": "5 second time penalty.",
+    "cls": "time_5s"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf",
+   "kind": "blind",
+   "title": "Doc 60 - Decision - Car 51 - Alleged failing to follow Race Directors Instructions - Practice Starts",
+   "fia_published": "06.12.26 18:22",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf",
+   "predicted_at": "2026-12-06T18:47:11Z",
+   "cars": [
+    51
+   ],
+   "driver": "51 - Rafael Camara",
+   "session": "Reconnaissance Laps",
+   "session_class": "other",
+   "fact": "Car 51 crossed the white line at the Pit Exit Road during the reconnaissance laps.",
+   "infringement": "Alleged Breach of Article 12.2.1.i of the FIA International Sporting Code and non- compliance with Race Director\u2019s Event Note (item 8.1, document 31).",
+   "offence": "pit_entry_exit",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.2477,
+    "warning": 0.2703,
+    "reprimand": 0.3454,
+    "fine": 0.0098,
+    "time_5s": 0.0874,
+    "time_10s": 0.0045,
+    "grid": 0.0254,
+    "lap_deleted": 0.0021,
+    "severe": 0.0074
+   },
+   "predicted": "reprimand",
+   "p": 0.3454,
+   "baseline": "reprimand",
+   "baseline_p": 0.3683,
+   "precedents": [
+    {
+     "id": "2024-miami-grand-prix-67",
+     "sim": 0.597,
+     "cls": "reprimand"
+    },
+    {
+     "id": "2025-italian-grand-prix-45",
+     "sim": 0.587,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-miami-grand-prix-99",
+     "sim": 0.582,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-barcelona-catalunya-grand-prix-19",
+     "sim": 0.58,
+     "cls": "warning"
+    },
+    {
+     "id": "2025-italian-grand-prix-44",
+     "sim": 0.576,
+     "cls": "warning"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf",
+    "title": "Doc 60 - Decision - Car 51 - Alleged failing to follow Race Directors Instructions - Practice Starts",
+    "fia_published": "06.12.26 18:22",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_car_51_-_alleged_failing_to_follow_race_directors_instructions_-_practice_starts.pdf",
+    "seen_at": "2026-12-06T18:47:11Z",
+    "text": "No further action.",
+    "cls": "nfa"
+   },
+   "result": "miss"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
+   "kind": "blind",
+   "title": "Doc 62 - Infringement - Car 1 - Leaving the track and gaining an advantage",
+   "fia_published": "06.12.26 18:35",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
+   "predicted_at": "2026-12-06T18:47:14Z",
+   "cars": [
+    1
+   ],
+   "driver": "1 - Lando Norris",
+   "session": "Race",
+   "session_class": "race",
+   "fact": "Car 1 left the track at Turn 6 at 18:29, while defending a position and gained a lasting advantage.",
+   "infringement": "Breach of Article B1.8.6 of the FIA F1 Regulations.",
+   "offence": "track_limits_advantage",
+   "turn": 6,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0566,
+    "warning": 0.0114,
+    "reprimand": 0.0261,
+    "fine": 0.0108,
+    "time_5s": 0.491,
+    "time_10s": 0.3557,
+    "grid": 0.011,
+    "lap_deleted": 0.0061,
+    "severe": 0.0314
+   },
+   "predicted": "time_5s",
+   "p": 0.491,
+   "baseline": "nfa",
+   "baseline_p": 0.2913,
+   "precedents": [
+    {
+     "id": "2026-las-vegas-grand-prix-54",
+     "sim": 0.844,
+     "cls": "time_10s"
+    },
+    {
+     "id": "2025-saudi-arabian-grand-prix-44",
+     "sim": 0.765,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2024-united-states-grand-prix-69",
+     "sim": 0.745,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-mexico-city-grand-prix-69",
+     "sim": 0.722,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-british-grand-prix-46",
+     "sim": 0.721,
+     "cls": "time_5s"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
+    "title": "Doc 62 - Infringement - Car 1 - Leaving the track and gaining an advantage",
+    "fia_published": "06.12.26 18:35",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
+    "seen_at": "2026-12-06T18:47:14Z",
+    "text": "5 second time penalty.",
+    "cls": "time_5s"
    },
    "result": "hit"
   }
