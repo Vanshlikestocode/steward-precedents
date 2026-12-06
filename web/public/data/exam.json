@@ -2,7 +2,7 @@
  "event": "Abu Dhabi Grand Prix",
  "season": 2026,
  "started": "2026-12-03T14:00:00Z",
- "updated": "2026-12-04T20:28:45Z",
+ "updated": "2026-12-06T13:09:01Z",
  "entries": [
   {
    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_27_-_pit_lane_speeding.pdf",
@@ -216,6 +216,146 @@
     "cls": "reprimand"
    },
    "result": "miss"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf",
+   "kind": "blind",
+   "title": "Doc 39 - Infringement - Car 87 - Unsafe release",
+   "fia_published": "05.12.26 16:44",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf",
+   "predicted_at": "2026-12-06T13:08:57Z",
+   "cars": [
+    87
+   ],
+   "driver": "87 - Oliver Bearman",
+   "session": "Qualifying",
+   "session_class": "qualifying",
+   "fact": "Car 87 was released in an unsafe manner into the path of Car 3.",
+   "infringement": "Breach of Article B1.6.2a of the FIA F1 Regulations.",
+   "offence": "unsafe_release",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.0363,
+    "warning": 0.0793,
+    "reprimand": 0.0254,
+    "fine": 0.6054,
+    "time_5s": 0.1436,
+    "time_10s": 0.0176,
+    "grid": 0.0227,
+    "lap_deleted": 0.0028,
+    "severe": 0.0669
+   },
+   "predicted": "fine",
+   "p": 0.6054,
+   "baseline": "fine",
+   "baseline_p": 0.4378,
+   "precedents": [
+    {
+     "id": "2026-las-vegas-grand-prix-45",
+     "sim": 0.853,
+     "cls": "fine"
+    },
+    {
+     "id": "2026-s-o-paulo-grand-prix-80",
+     "sim": 0.824,
+     "cls": "time_5s"
+    },
+    {
+     "id": "2026-dutch-grand-prix-42",
+     "sim": 0.597,
+     "cls": "warning"
+    },
+    {
+     "id": "2026-canadian-grand-prix-76",
+     "sim": 0.562,
+     "cls": "fine"
+    },
+    {
+     "id": "2025-qatar-grand-prix-65",
+     "sim": 0.553,
+     "cls": "severe"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf",
+    "title": "Doc 39 - Infringement - Car 87 - Unsafe release",
+    "fia_published": "05.12.26 16:44",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_87_-_unsafe_release.pdf",
+    "seen_at": "2026-12-06T13:08:57Z",
+    "text": "The competitor (TGR Haas F1 Team) is fined \u20ac5,000.",
+    "cls": "fine"
+   },
+   "result": "hit"
+  },
+  {
+   "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_qualifying_sc2-sc1_times.pdf",
+   "kind": "blind",
+   "title": "Doc 40 - Decision - Qualifying SC2-SC1 Times",
+   "fia_published": "05.12.26 16:50",
+   "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_qualifying_sc2-sc1_times.pdf",
+   "predicted_at": "2026-12-06T13:09:01Z",
+   "cars": [],
+   "driver": "",
+   "session": "Qualifying",
+   "session_class": "qualifying",
+   "fact": "The F1 Car below exceeded the 1:35.0 time limit between the Safety Car lines. No. Car Driver Competitor Time of Day Lap Time 1 81 Oscar Piastri McLaren Mastercard F1 Team 18:09:57 L4 (Q1)",
+   "infringement": "Alleged breach of Article B1.8.5 of the FIA F1 Regulations and Article 12.2.1.i of the FIA International Sporting Code (non-compliance with the Race Director\u2019s Competition Notes, item 1, document 31).",
+   "offence": "safety_car_vsc",
+   "turn": null,
+   "trained_on": 981,
+   "probs": {
+    "nfa": 0.9377,
+    "warning": 0.0226,
+    "reprimand": 0.0161,
+    "fine": 0.0039,
+    "time_5s": 0.007,
+    "time_10s": 0.0027,
+    "grid": 0.0043,
+    "lap_deleted": 0.0015,
+    "severe": 0.0043
+   },
+   "predicted": "nfa",
+   "p": 0.9377,
+   "baseline": "nfa",
+   "baseline_p": 0.6858,
+   "precedents": [
+    {
+     "id": "2023-abu-dhabi-grand-prix-40",
+     "sim": 0.787,
+     "cls": "nfa"
+    },
+    {
+     "id": "2026-miami-grand-prix-31",
+     "sim": 0.674,
+     "cls": "nfa"
+    },
+    {
+     "id": "2026-hungarian-grand-prix-44",
+     "sim": 0.673,
+     "cls": "nfa"
+    },
+    {
+     "id": "2026-miami-grand-prix-50",
+     "sim": 0.599,
+     "cls": "nfa"
+    },
+    {
+     "id": "2024-japanese-grand-prix-31",
+     "sim": 0.59,
+     "cls": "nfa"
+    }
+   ],
+   "decision": {
+    "key": "/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_qualifying_sc2-sc1_times.pdf",
+    "title": "Doc 40 - Decision - Qualifying SC2-SC1 Times",
+    "fia_published": "05.12.26 16:50",
+    "url": "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_decision_-_qualifying_sc2-sc1_times.pdf",
+    "seen_at": "2026-12-06T13:09:01Z",
+    "text": "No further action. Reasons The Stewards thoroughly reviewed Marshalling/Positioning data, timing data, on-board cameras and CCTV cameras. The driver concerned stayed at or above speeds necessary to stay below 1:35.0 around the vast majority of the circuit. However, in all cases the Stewards determined that the driver took appropriate actions to not impede other drivers, and in all cases, the driver slowed down significantly to allow other drivers to pass while giving those drivers a clear track. The Stewards therefore determine that the driver concerned did not drive \u201cunnecessarily slowly\u201d, and that they were above the maximum time because they took appropriate steps, and we therefore take no further action. Note",
+    "cls": "nfa"
+   },
+   "result": "hit"
   }
  ]
 }
