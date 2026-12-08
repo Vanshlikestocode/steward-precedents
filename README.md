@@ -1,5 +1,9 @@
 # Precedent
 
+**[Try it live](https://steward-precedents.vercel.app)**: no sign-up needed.
+
+[![Precedent home page](docs/images/home.jpg)](https://steward-precedents.vercel.app)
+
 **What did the stewards do last time?** A free, public search of Formula One stewards' decisions, built from the
 FIA's published decision documents. No sign-up.
 
